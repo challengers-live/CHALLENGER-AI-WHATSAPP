@@ -1,21 +1,36 @@
-# CHALLENGER AI WhatsApp Manager — Starter UI
+# CHALLENGER AI — Backend starter
 
-This folder contains the first dashboard UI prototype.
+This starter adds a protected server-to-server moderation endpoint compatible with the
+verified SQL function signature:
 
-## Open
-Open `index.html` in a browser. It runs locally and uses demo data only.
+`public.process_violation(uuid, text, text, text, text, numeric)`
 
-## Important status
-- No WhatsApp account is connected.
-- No messages are read or sent.
-- No group is monitored or moderated.
-- The switches are visual preview controls only.
-- No Supabase credentials or WhatsApp session data are needed.
+## Included
+- `supabase/functions/ai-moderator/index.ts`
+- `supabase/config.toml`
+- `.env.example`
 
-## Next implementation stages
-1. Inspect and verify the existing Supabase schema and RLS policies.
-2. Add a secure server-side API and admin authentication.
-3. Add AI draft generation and an approval queue.
-4. Evaluate supported WhatsApp integrations and their limitations before enabling any live actions.
+## Important current limitations
+- This endpoint records moderation decisions in Supabase only.
+- It does not connect to WhatsApp, read messages, send warnings, or remove group members.
+- An upstream, supported integration must provide a trusted event and a precomputed
+  pseudonymous `phone_hash`.
+- Do not send raw phone numbers to this endpoint.
+- The webhook secret and Supabase service-role key must remain server-side.
 
-Never place Supabase service-role keys, access tokens, OTPs, or WhatsApp session credentials in browser code.
+## Deploy (after reviewing)
+1. Install and sign in to the Supabase CLI.
+2. From the project root, set Edge Function secrets in Supabase:
+   `supabase secrets set CHALLENGER_WEBHOOK_SECRET=<long-random-secret> SUPABASE_SERVICE_ROLE_KEY=<service-role-key>`
+   The service-role key must be copied only into the Supabase secret manager, never into
+   GitHub source files or browser code.
+3. Deploy:
+   `supabase functions deploy ai-moderator --project-ref YOUR_PROJECT_REF`
+4. Send a server-to-server POST with header `x-challenger-webhook-secret` and JSON body:
+   `{ "group_id":"UUID", "phone_hash":"PRECOMPUTED_HASH", "display_name":"Member", "message_id":"provider-message-id", "category":"spam", "confidence":0.98 }`
+
+## Before live use
+- Add a real supported WhatsApp event source.
+- Review the SQL function's global duplicate key (`message_id`) and global ban-list behavior.
+- Add authenticated admin dashboard endpoints and explicit authorization policies.
+- Rotate any secret that has ever been pasted into chat, browser code, or a public repository.
