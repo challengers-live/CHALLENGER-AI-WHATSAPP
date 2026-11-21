@@ -1,106 +1,487 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>CHALLENGER AI — WhatsApp Manager</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263750;--text:#edf4ff;--muted:#9aacc5;--blue:#60a5fa;--green:#34d399;--amber:#fbbf24}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-    .app{max-width:1200px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
-    .brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#2563eb,#22c55e);display:grid;place-items:center;font-weight:900;font-size:20px}
-    h1{font-size:20px;margin:0;letter-spacing:.5px}.sub{color:var(--muted);font-size:12px}.status{border:1px solid #725b25;background:#2b2412;color:#fcd34d;padding:7px 11px;border-radius:999px;font-size:12px}
-    .notice{padding:13px 15px;border:1px solid #725b25;background:#211d13;border-radius:12px;color:#f6d98a;margin-bottom:18px;font-size:13px}
-    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px}
-    .stat{padding:15px}.stat small{color:var(--muted)}.num{font-size:25px;font-weight:750;margin-top:5px}
-    .layout{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.panel{padding:17px;margin-bottom:15px}.panel h2{font-size:16px;margin:0 0 13px}
-    .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
-    .muted{color:var(--muted);font-size:12px}.tag{font-size:11px;padding:4px 8px;border-radius:99px;background:#1c3553;color:#bfdbfe}
-    .tag.warn{background:#382b13;color:#fcd34d}.tag.good{background:#123529;color:#86efac}
-    button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 12px;border-radius:9px;font-weight:650;cursor:pointer}
-    button.primary{background:#1d4ed8;border-color:#1d4ed8}button.danger{background:#3a1b24;border-color:#713044;color:#fecdd3}
-    button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-    .actions{display:flex;gap:8px;flex-wrap:wrap}.empty{color:var(--muted);padding:12px 0;font-size:13px}
-    .switchrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}input[type=checkbox]{width:18px;height:18px;accent-color:#3b82f6}
-    footer{color:var(--muted);font-size:11px;text-align:center;padding:10px}
-    @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.app{padding:14px}.top{align-items:flex-start;flex-direction:column}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>CHALLENGER AI — Admin Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263750;--text:#edf4ff;--muted:#9aacc5;--blue:#60a5fa;--green:#34d399;--amber:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Arial}
+.app{max-width:1200px;margin:auto;padding:22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#2563eb,#22c55e);display:grid;place-items:center;font-weight:900;font-size:20px}
+h1{font-size:20px;margin:0}.sub,.muted,small{color:var(--muted);font-size:12px}
+.status,.tag{border:1px solid #725b25;background:#2b2412;color:#fcd34d;padding:6px 10px;border-radius:999px;font-size:12px}
+.tag.good{background:#123529;color:#86efac;border-color:#23664b}
+.tag.bad{background:#3a1b24;color:#fecdd3;border-color:#713044}
+.notice{padding:13px 15px;border:1px solid #725b25;background:#211d13;border-radius:12px;color:#f6d98a;margin-bottom:18px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px}
+.stat{padding:15px}.num{font-size:25px;font-weight:750;margin-top:5px}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}
+.panel{padding:17px;margin-bottom:15px;min-width:0}
+.panel h2{font-size:16px;margin:0 0 13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 12px;border-radius:9px;font-weight:650;cursor:pointer}
+button.primary{background:#1d4ed8;border-color:#1d4ed8}
+button.danger{background:#3a1b24;border-color:#713044;color:#fecdd3}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+input,select{width:100%;background:#0b1628;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:8px;margin:5px 0 12px}
+label{font-size:13px;color:var(--muted)}
+.field{margin:10px 0}
+.hidden{display:none!important}
+.empty{color:var(--muted);padding:12px 0;font-size:13px}
+.item{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.item:last-child{border:0}
+#message{padding:10px;border-radius:8px;margin:10px 0;font-size:13px;display:none}
+#message.error{display:block;background:#3a1b24;color:#fecdd3}
+#message.success{display:block;background:#123529;color:#86efac}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:10px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.app{padding:14px}.top{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 <body>
 <div class="app">
-  <header class="top">
-    <div class="brand"><div class="logo">C</div><div><h1>CHALLENGER AI</h1><div class="sub">WhatsApp Manager · Owner Dashboard</div></div></div>
-    <span class="status" id="connectionStatus">NOT CONNECTED</span>
-  </header>
 
-  <div class="notice">
-    <strong>Development preview:</strong> This dashboard is a local UI prototype. It is not connected to WhatsApp or Supabase yet.
-    Do not scan unofficial QR codes or paste WhatsApp session credentials, OTPs, or secret keys into this page.
-  </div>
+<header class="top">
+ <div class="brand">
+  <div class="logo">C</div>
+  <div><h1>CHALLENGER AI</h1><div class="sub">WhatsApp Manager · Owner Dashboard</div></div>
+ </div>
+ <span class="status" id="connectionStatus">NOT CONNECTED</span>
+</header>
 
-  <section class="grid" aria-label="Overview">
-    <div class="stat"><small>Personal chats</small><div class="num">—</div><small>Awaiting supported connection</small></div>
-    <div class="stat"><small>Groups monitored</small><div class="num">—</div><small>Awaiting supported connection</small></div>
-    <div class="stat"><small>Pending approvals</small><div class="num" id="pendingCount">2</div><small>Demo data only</small></div>
-    <div class="stat"><small>Warnings today</small><div class="num">—</div><small>No live events yet</small></div>
-  </section>
-
-  <div class="layout">
-    <main>
-      <section class="panel">
-        <h2>Personal chat · Reply approvals</h2>
-        <div class="row"><div><strong>Demo contact A</strong><div class="muted">“Are you available today?”</div><div class="muted">Suggested reply: “I’ll confirm shortly.”</div></div><span class="tag warn">Awaiting approval</span></div>
-        <div class="row"><div><strong>Demo contact B</strong><div class="muted">“Please send the notes.”</div><div class="muted">Suggested reply: “I’ll share them when ready.”</div></div><span class="tag warn">Awaiting approval</span></div>
-        <div class="muted">These are sample entries. No real messages are being read or sent.</div>
-      </section>
-
-      <section class="panel">
-        <h2>Group moderation · Recent events</h2>
-        <div class="row"><div><strong>Promotion detection</strong><div class="muted">Sample event · No group action taken</div></div><span class="tag">Demo</span></div>
-        <div class="row"><div><strong>Repeated-message detection</strong><div class="muted">Sample event · Review required</div></div><span class="tag">Demo</span></div>
-        <div class="empty">Live moderation will appear here after a supported integration and backend are configured.</div>
-      </section>
-    </main>
-
-    <aside>
-      <section class="panel">
-        <h2>Safety controls</h2>
-        <div class="switchrow"><label for="aiDraft">AI reply drafts</label><input id="aiDraft" type="checkbox" checked></div>
-        <div class="switchrow"><label for="approval">Require approval to send</label><input id="approval" type="checkbox" checked></div>
-        <div class="switchrow"><label for="moderation">Moderation rules enabled</label><input id="moderation" type="checkbox"></div>
-        <div class="switchrow"><label for="promotion">Anti-promotion detection</label><input id="promotion" type="checkbox"></div>
-        <p class="muted">These switches currently change only this preview page. They do not control WhatsApp.</p>
-        <div class="actions"><button class="danger" id="pauseBtn">Pause AI preview</button><button id="resetBtn">Reset demo</button></div>
-      </section>
-
-      <section class="panel">
-        <h2>Integration checklist</h2>
-        <div class="row"><span>Dashboard UI</span><span class="tag good">Preview ready</span></div>
-        <div class="row"><span>Supabase database</span><span class="tag warn">Not connected</span></div>
-        <div class="row"><span>AI service</span><span class="tag warn">Not connected</span></div>
-        <div class="row"><span>WhatsApp integration</span><span class="tag warn">Not connected</span></div>
-        <div class="row"><span>Group actions</span><span class="tag warn">Not available yet</span></div>
-      </section>
-    </aside>
-  </div>
-  <footer>CHALLENGER AI · Starter dashboard · Demo data only · No WhatsApp credentials required</footer>
+<div class="notice">
+ <strong>Admin dashboard:</strong> Database settings and records are managed through the secured Supabase Admin API. WhatsApp is not connected yet.
 </div>
+
+<div id="loginPanel" class="panel">
+ <h2>Admin Login</h2>
+ <p class="muted">Sign in using your authorized admin email.</p>
+ <div class="field">
+  <label for="email">Admin Gmail</label>
+  <input id="email" type="email" autocomplete="username" placeholder="Enter admin email">
+ </div>
+ <div class="field">
+  <label for="password">Password</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="Enter password">
+ </div>
+ <div class="actions">
+  <button class="primary" id="loginBtn">Login</button>
+ </div>
+ <div id="loginMessage" class="muted"></div>
+</div>
+
+<div id="dashboard" class="hidden">
+ <div class="row">
+  <div><strong id="signedInAs">Admin</strong><div class="muted">Authenticated administrator</div></div>
+  <button class="danger" id="logoutBtn">Logout</button>
+ </div>
+
+ <section class="grid">
+  <div class="stat"><small>Groups in database</small><div class="num" id="groupCount">—</div></div>
+  <div class="stat"><small>Active ban records</small><div class="num" id="banCount">—</div></div>
+  <div class="stat"><small>Moderation log entries</small><div class="num" id="logCount">—</div></div>
+  <div class="stat"><small>WhatsApp connection</small><div class="num" style="font-size:17px">Not connected</div></div>
+ </section>
+
+ <div id="message"></div>
+
+ <div class="layout">
+  <main>
+   <section class="panel">
+    <h2>WhatsApp Groups</h2>
+    <div id="groupsList" class="empty">Loading groups...</div>
+   </section>
+
+   <section class="panel">
+    <h2>Group Settings</h2>
+    <div class="field">
+     <label for="groupSelect">Select group</label>
+     <select id="groupSelect"><option value="">Select a group</option></select>
+    </div>
+    <div class="field">
+     <label for="warningLimit">Warning limit (1–20)</label>
+     <input id="warningLimit" type="number" min="1" max="20" value="3">
+    </div>
+    <div class="field">
+     <label for="autoBan">Auto-ban</label>
+     <select id="autoBan"><option value="true">ON</option><option value="false">OFF</option></select>
+    </div>
+    <div class="field">
+     <label for="mentionMode">Bot mention reply mode</label>
+     <select id="mentionMode"><option>auto</option><option>manual</option><option>off</option></select>
+    </div>
+    <div class="field">
+     <label for="abuseMode">Abuse response mode</label>
+     <select id="abuseMode"><option>auto</option><option>manual</option><option>off</option></select>
+    </div>
+    <div class="field">
+     <label for="harassmentMode">Harassment response mode</label>
+     <select id="harassmentMode"><option>auto</option><option>manual</option><option>off</option></select>
+    </div>
+    <div class="field">
+     <label for="spamMode">Spam response mode</label>
+     <select id="spamMode"><option>auto</option><option>manual</option><option>off</option></select>
+    </div>
+    <div class="field">
+     <label for="promotionMode">Promotion response mode</label>
+     <select id="promotionMode"><option>auto</option><option>manual</option><option>off</option></select>
+    </div>
+    <div class="actions">
+     <button class="primary" id="saveSettingsBtn">Save Settings</button>
+     <button id="toggleGroupBtn">Enable / Disable Group</button>
+    </div>
+   </section>
+
+   <section class="panel">
+    <h2>Moderation Logs</h2>
+    <div id="logsList" class="empty">No logs loaded.</div>
+   </section>
+  </main>
+
+  <aside>
+   <section class="panel">
+    <h2>Ban Management</h2>
+    <div id="bansList" class="empty">Loading ban records...</div>
+   </section>
+   <section class="panel">
+    <h2>Integration Status</h2>
+    <div class="row"><span>Supabase Auth</span><span class="tag good">Configured</span></div>
+    <div class="row"><span>Admin API</span><span class="tag" id="apiStatus">Checking</span></div>
+    <div class="row"><span>WhatsApp webhook</span><span class="tag">Not connected</span></div>
+    <div class="row"><span>AI message analysis</span><span class="tag">Not connected</span></div>
+    <div class="row"><span>Actual member removal</span><span class="tag">Not available</span></div>
+    <button id="refreshBtn" class="primary" style="width:100%;margin-top:12px">Refresh Dashboard</button>
+   </section>
+  </aside>
+ </div>
+</div>
+
+<footer>CHALLENGER AI · Admin Dashboard · WhatsApp integration not yet active</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const pauseBtn = document.getElementById('pauseBtn');
-  let paused = false;
-  pauseBtn.addEventListener('click', () => {
-    paused = !paused;
-    pauseBtn.textContent = paused ? 'Resume AI preview' : 'Pause AI preview';
-    document.getElementById('connectionStatus').textContent = paused ? 'PREVIEW PAUSED' : 'NOT CONNECTED';
+const PROJECT_URL = "https://ujqcfssbkkmmyandlzbw.supabase.co";
+const PUBLISHABLE_KEY = "PASTE_YOUR_PUBLISHABLE_KEY";
+const ADMIN_API = PROJECT_URL + "/functions/v1/admin-api";
+
+const supabase = window.supabase.createClient(PROJECT_URL, PUBLISHABLE_KEY);
+
+let groups = [];
+let settings = [];
+let bans = [];
+let logs = [];
+
+const $ = id => document.getElementById(id);
+
+function showMessage(message, type="success") {
+ const box = $("message");
+ box.textContent = message;
+ box.className = type;
+}
+
+function loginMessage(message) {
+ $("loginMessage").textContent = message;
+}
+
+async function api(action, method="GET", body=null) {
+ const {data:{session}} = await supabase.auth.getSession();
+ if (!session?.access_token) throw new Error("Please login again.");
+
+ const url = method === "GET"
+  ? ADMIN_API + "?action=" + encodeURIComponent(action)
+  : ADMIN_API;
+
+ const headers = {
+  "Content-Type":"application/json",
+  "apikey":PUBLISHABLE_KEY,
+  "Authorization":"Bearer " + session.access_token
+ };
+
+ const response = await fetch(url,{
+  method,
+  headers,
+  body:body ? JSON.stringify(body) : undefined
+ });
+
+ const result = await response.json().catch(()=>({error:"Invalid server response"}));
+ if (!response.ok) throw new Error(result.error || "API request failed");
+ return result;
+}
+
+async function login() {
+ const email = $("email").value.trim();
+ const password = $("password").value;
+ if (!email || !password) return loginMessage("Enter email and password.");
+ $("loginBtn").disabled = true;
+ loginMessage("Signing in...");
+
+ const {data,error} = await supabase.auth.signInWithPassword({email,password});
+ $("loginBtn").disabled = false;
+
+ if (error) return loginMessage(error.message);
+
+ await checkSession();
+}
+
+async function logout() {
+ await supabase.auth.signOut();
+ $("dashboard").classList.add("hidden");
+ $("loginPanel").classList.remove("hidden");
+ $("connectionStatus").textContent = "NOT CONNECTED";
+ loginMessage("Logged out.");
+}
+
+async function checkSession() {
+ const {data:{session}} = await supabase.auth.getSession();
+ if (!session) {
+  $("dashboard").classList.add("hidden");
+  $("loginPanel").classList.remove("hidden");
+  return;
+ }
+
+ $("signedInAs").textContent = session.user.email || "Admin";
+ $("loginPanel").classList.add("hidden");
+ $("dashboard").classList.remove("hidden");
+ $("connectionStatus").textContent = "AUTHENTICATED";
+ await refreshDashboard();
+}
+
+async function refreshDashboard() {
+ $("apiStatus").textContent = "Loading";
+ try {
+  const [groupData,banData,logData] = await Promise.all([
+   api("groups"),
+   api("bans"),
+   api("logs")
+  ]);
+
+  groups = groupData.groups || [];
+  settings = groupData.settings || [];
+  bans = banData.bans || [];
+  logs = logData.logs || [];
+
+  renderGroups();
+  renderBans();
+  renderLogs();
+
+  $("groupCount").textContent = groups.length;
+  $("banCount").textContent = bans.filter(b=>b.active).length;
+  $("logCount").textContent = logs.length;
+  $("apiStatus").textContent = "Connected";
+  $("apiStatus").className = "tag good";
+  $("connectionStatus").textContent = "API CONNECTED";
+ } catch(error) {
+  $("apiStatus").textContent = "Error";
+  $("apiStatus").className = "tag bad";
+  showMessage(error.message,"error");
+ }
+}
+
+function renderGroups() {
+ const list = $("groupsList");
+ const select = $("groupSelect");
+ list.innerHTML = "";
+ select.innerHTML = '<option value="">Select a group</option>';
+
+ if (!groups.length) {
+  list.textContent = "No groups found in database.";
+  return;
+ }
+
+ groups.forEach(group=>{
+  const option = document.createElement("option");
+  option.value = group.id;
+  option.textContent = group.group_name;
+  select.appendChild(option);
+
+  const item = document.createElement("div");
+  item.className = "row";
+  const name = document.createElement("strong");
+  name.textContent = group.group_name || "Unnamed group";
+  const status = document.createElement("span");
+  status.className = group.enabled ? "tag good" : "tag bad";
+  status.textContent = group.enabled ? "Enabled" : "Disabled";
+  item.append(name,status);
+  list.appendChild(item);
+ });
+}
+
+function selectedGroup() {
+ return groups.find(g=>g.id === $("groupSelect").value);
+}
+
+function loadSelectedSettings() {
+ const group = selectedGroup();
+ if (!group) return;
+
+ const s = settings.find(x=>x.group_id === group.id) || {};
+ $("warningLimit").value = s.warning_limit ?? 3;
+ $("autoBan").value = String(s.auto_ban ?? true);
+ $("mentionMode").value = s.mention_reply_mode ?? "manual";
+ $("abuseMode").value = s.abuse_response_mode ?? "manual";
+ $("harassmentMode").value = s.harassment_response_mode ?? "manual";
+ $("spamMode").value = s.spam_response_mode ?? "manual";
+ $("promotionMode").value = s.promotion_response_mode ?? "manual";
+ $("toggleGroupBtn").textContent = group.enabled ? "Disable Group" : "Enable Group";
+}
+
+async function saveSettings() {
+ const group = selectedGroup();
+ if (!group) return showMessage("Select a group first.","error");
+
+ const warningLimit = Number($("warningLimit").value);
+ if (!Number.isInteger(warningLimit) || warningLimit < 1 || warningLimit > 20) {
+  return showMessage("Warning limit must be between 1 and 20.","error");
+ }
+
+ $("saveSettingsBtn").disabled = true;
+ try {
+  const result = await api("", "POST", {
+   action:"update_group_settings",
+   group_id:group.id,
+   warning_limit:warningLimit,
+   auto_ban:$("autoBan").value === "true",
+   mention_reply_mode:$("mentionMode").value,
+   abuse_response_mode:$("abuseMode").value,
+   harassment_response_mode:$("harassmentMode").value,
+   spam_response_mode:$("spamMode").value,
+   promotion_response_mode:$("promotionMode").value
   });
-  document.getElementById('resetBtn').addEventListener('click', () => {
-    paused = false;
-    pauseBtn.textContent = 'Pause AI preview';
-    document.getElementById('connectionStatus').textContent = 'NOT CONNECTED';
-    ['aiDraft','approval'].forEach(id => document.getElementById(id).checked = true);
-    ['moderation','promotion'].forEach(id => document.getElementById(id).checked = false);
+  showMessage("Group settings saved.");
+  await refreshDashboard();
+ } catch(error) {
+  showMessage(error.message,"error");
+ }
+ $("saveSettingsBtn").disabled = false;
+}
+
+async function toggleGroup() {
+ const group = selectedGroup();
+ if (!group) return showMessage("Select a group first.","error");
+
+ try {
+  await api("", "POST", {
+   action:"toggle_group",
+   group_id:group.id,
+   enabled:!group.enabled
   });
+  showMessage("Group status updated.");
+  await refreshDashboard();
+  loadSelectedSettings();
+ } catch(error) {
+  showMessage(error.message,"error");
+ }
+}
+
+function renderBans() {
+ const list = $("bansList");
+ list.innerHTML = "";
+ const active = bans.filter(b=>b.active);
+
+ if (!active.length) {
+  list.textContent = "No active ban records.";
+  return;
+ }
+
+ active.forEach(ban=>{
+  const group = groups.find(g=>g.id === ban.source_group_id);
+  const item = document.createElement("div");
+  item.className = "item";
+
+  const title = document.createElement("strong");
+  title.textContent = group?.group_name || "Unknown group";
+
+  const reason = document.createElement("div");
+  reason.className = "muted";
+  reason.textContent = ban.reason || "No reason provided";
+
+  const hash = document.createElement("div");
+  hash.className = "muted";
+  hash.textContent = "Member hash: " + (ban.phone_hash || "");
+
+  const button = document.createElement("button");
+  button.textContent = "Unban";
+  button.className = "danger";
+  button.style.marginTop = "8px";
+  button.addEventListener("click",()=>unban(ban));
+
+  item.append(title,reason,hash,button);
+  list.appendChild(item);
+ });
+}
+
+async function unban(ban) {
+ if (!confirm("Deactivate this database ban record?")) return;
+
+ try {
+  await api("", "POST", {
+   action:"unban_member",
+   group_id:ban.source_group_id,
+   phone_hash:ban.phone_hash
+  });
+  showMessage("Database ban record deactivated. No WhatsApp action was performed.");
+  await refreshDashboard();
+ } catch(error) {
+  showMessage(error.message,"error");
+ }
+}
+
+function renderLogs() {
+ const list = $("logsList");
+ list.innerHTML = "";
+
+ if (!logs.length) {
+  list.textContent = "No moderation logs found.";
+  return;
+ }
+
+ logs.forEach(log=>{
+  const item = document.createElement("div");
+  item.className = "item";
+
+  const title = document.createElement("strong");
+  title.textContent = log.action || log.event_type || "Moderation event";
+
+  const detail = document.createElement("div");
+  detail.className = "muted";
+  detail.textContent = [
+   log.reason || "",
+   log.created_at ? new Date(log.created_at).toLocaleString() : ""
+  ].filter(Boolean).join(" · ");
+
+  item.append(title,detail);
+  list.appendChild(item);
+ });
+}
+
+$("loginBtn").addEventListener("click",login);
+$("logoutBtn").addEventListener("click",logout);
+$("refreshBtn").addEventListener("click",refreshDashboard);
+$("groupSelect").addEventListener("change",loadSelectedSettings);
+$("saveSettingsBtn").addEventListener("click",saveSettings);
+$("toggleGroupBtn").addEventListener("click",toggleGroup);
+
+$("password").addEventListener("keydown",e=>{
+ if(e.key==="Enter") login();
+});
+
+supabase.auth.onAuthStateChange((_event,session)=>{
+ if(!session) {
+  $("dashboard").classList.add("hidden");
+  $("loginPanel").classList.remove("hidden");
+ }
+});
+
+checkSession();
 </script>
 </body>
 </html>
