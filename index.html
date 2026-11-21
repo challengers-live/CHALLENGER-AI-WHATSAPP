@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>CHALLENGER AI — WhatsApp Manager</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263750;--text:#edf4ff;--muted:#9aacc5;--blue:#60a5fa;--green:#34d399;--amber:#fbbf24}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    .app{max-width:1200px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#2563eb,#22c55e);display:grid;place-items:center;font-weight:900;font-size:20px}
+    h1{font-size:20px;margin:0;letter-spacing:.5px}.sub{color:var(--muted);font-size:12px}.status{border:1px solid #725b25;background:#2b2412;color:#fcd34d;padding:7px 11px;border-radius:999px;font-size:12px}
+    .notice{padding:13px 15px;border:1px solid #725b25;background:#211d13;border-radius:12px;color:#f6d98a;margin-bottom:18px;font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px}
+    .stat{padding:15px}.stat small{color:var(--muted)}.num{font-size:25px;font-weight:750;margin-top:5px}
+    .layout{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.panel{padding:17px;margin-bottom:15px}.panel h2{font-size:16px;margin:0 0 13px}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+    .muted{color:var(--muted);font-size:12px}.tag{font-size:11px;padding:4px 8px;border-radius:99px;background:#1c3553;color:#bfdbfe}
+    .tag.warn{background:#382b13;color:#fcd34d}.tag.good{background:#123529;color:#86efac}
+    button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 12px;border-radius:9px;font-weight:650;cursor:pointer}
+    button.primary{background:#1d4ed8;border-color:#1d4ed8}button.danger{background:#3a1b24;border-color:#713044;color:#fecdd3}
+    button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}.empty{color:var(--muted);padding:12px 0;font-size:13px}
+    .switchrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}input[type=checkbox]{width:18px;height:18px;accent-color:#3b82f6}
+    footer{color:var(--muted);font-size:11px;text-align:center;padding:10px}
+    @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.app{padding:14px}.top{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">C</div><div><h1>CHALLENGER AI</h1><div class="sub">WhatsApp Manager · Owner Dashboard</div></div></div>
+    <span class="status" id="connectionStatus">NOT CONNECTED</span>
+  </header>
+
+  <div class="notice">
+    <strong>Development preview:</strong> This dashboard is a local UI prototype. It is not connected to WhatsApp or Supabase yet.
+    Do not scan unofficial QR codes or paste WhatsApp session credentials, OTPs, or secret keys into this page.
+  </div>
+
+  <section class="grid" aria-label="Overview">
+    <div class="stat"><small>Personal chats</small><div class="num">—</div><small>Awaiting supported connection</small></div>
+    <div class="stat"><small>Groups monitored</small><div class="num">—</div><small>Awaiting supported connection</small></div>
+    <div class="stat"><small>Pending approvals</small><div class="num" id="pendingCount">2</div><small>Demo data only</small></div>
+    <div class="stat"><small>Warnings today</small><div class="num">—</div><small>No live events yet</small></div>
+  </section>
+
+  <div class="layout">
+    <main>
+      <section class="panel">
+        <h2>Personal chat · Reply approvals</h2>
+        <div class="row"><div><strong>Demo contact A</strong><div class="muted">“Are you available today?”</div><div class="muted">Suggested reply: “I’ll confirm shortly.”</div></div><span class="tag warn">Awaiting approval</span></div>
+        <div class="row"><div><strong>Demo contact B</strong><div class="muted">“Please send the notes.”</div><div class="muted">Suggested reply: “I’ll share them when ready.”</div></div><span class="tag warn">Awaiting approval</span></div>
+        <div class="muted">These are sample entries. No real messages are being read or sent.</div>
+      </section>
+
+      <section class="panel">
+        <h2>Group moderation · Recent events</h2>
+        <div class="row"><div><strong>Promotion detection</strong><div class="muted">Sample event · No group action taken</div></div><span class="tag">Demo</span></div>
+        <div class="row"><div><strong>Repeated-message detection</strong><div class="muted">Sample event · Review required</div></div><span class="tag">Demo</span></div>
+        <div class="empty">Live moderation will appear here after a supported integration and backend are configured.</div>
+      </section>
+    </main>
+
+    <aside>
+      <section class="panel">
+        <h2>Safety controls</h2>
+        <div class="switchrow"><label for="aiDraft">AI reply drafts</label><input id="aiDraft" type="checkbox" checked></div>
+        <div class="switchrow"><label for="approval">Require approval to send</label><input id="approval" type="checkbox" checked></div>
+        <div class="switchrow"><label for="moderation">Moderation rules enabled</label><input id="moderation" type="checkbox"></div>
+        <div class="switchrow"><label for="promotion">Anti-promotion detection</label><input id="promotion" type="checkbox"></div>
+        <p class="muted">These switches currently change only this preview page. They do not control WhatsApp.</p>
+        <div class="actions"><button class="danger" id="pauseBtn">Pause AI preview</button><button id="resetBtn">Reset demo</button></div>
+      </section>
+
+      <section class="panel">
+        <h2>Integration checklist</h2>
+        <div class="row"><span>Dashboard UI</span><span class="tag good">Preview ready</span></div>
+        <div class="row"><span>Supabase database</span><span class="tag warn">Not connected</span></div>
+        <div class="row"><span>AI service</span><span class="tag warn">Not connected</span></div>
+        <div class="row"><span>WhatsApp integration</span><span class="tag warn">Not connected</span></div>
+        <div class="row"><span>Group actions</span><span class="tag warn">Not available yet</span></div>
+      </section>
+    </aside>
+  </div>
+  <footer>CHALLENGER AI · Starter dashboard · Demo data only · No WhatsApp credentials required</footer>
+</div>
+<script>
+  const pauseBtn = document.getElementById('pauseBtn');
+  let paused = false;
+  pauseBtn.addEventListener('click', () => {
+    paused = !paused;
+    pauseBtn.textContent = paused ? 'Resume AI preview' : 'Pause AI preview';
+    document.getElementById('connectionStatus').textContent = paused ? 'PREVIEW PAUSED' : 'NOT CONNECTED';
+  });
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    paused = false;
+    pauseBtn.textContent = 'Pause AI preview';
+    document.getElementById('connectionStatus').textContent = 'NOT CONNECTED';
+    ['aiDraft','approval'].forEach(id => document.getElementById(id).checked = true);
+    ['moderation','promotion'].forEach(id => document.getElementById(id).checked = false);
+  });
+</script>
+</body>
+</html>

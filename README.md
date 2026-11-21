@@ -1,37 +1,21 @@
+# CHALLENGER AI WhatsApp Manager — Starter UI
 
-# CHALLENGER AI WhatsApp Manager
+This folder contains the first dashboard UI prototype.
 
-AI-powered WhatsApp management project.
+## Open
+Open `index.html` in a browser. It runs locally and uses demo data only.
 
-## Main Features
+## Important status
+- No WhatsApp account is connected.
+- No messages are read or sent.
+- No group is monitored or moderated.
+- The switches are visual preview controls only.
+- No Supabase credentials or WhatsApp session data are needed.
 
-- Personal Chat Reply Approval
-- Group Moderation
-- Anti-Abuse Detection
-- Anti-Promotion Protection
-- Anti-Spam Protection
-- Three-Warning Policy
-- Member Ban Management
-- AI Memory
-- Admin Dashboard
-- Analytics and Reports
-- Master Control
+## Next implementation stages
+1. Inspect and verify the existing Supabase schema and RLS policies.
+2. Add a secure server-side API and admin authentication.
+3. Add AI draft generation and an approval queue.
+4. Evaluate supported WhatsApp integrations and their limitations before enabling any live actions.
 
-## Technology
-
-- Frontend: HTML, CSS, JavaScript
-- Backend: Supabase Edge Functions
-- Database: Supabase PostgreSQL
-- Hosting: GitHub-integrated hosting
-- Android: Capacitor
-
-## Security
-
-All privileged operations must run server-side.
-Never expose secret API keys in frontend code.
-
-## Project Status
-
-Development setup.
-WhatsApp integration and automated moderation
-require a supported integration and permissions.
+Never place Supabase service-role keys, access tokens, OTPs, or WhatsApp session credentials in browser code.
